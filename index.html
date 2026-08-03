@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5B67F1" />
+  <title>WonderRide — English Knowledge for Kids</title>
+  <style>
+    :root{
+      --bg:#f7f8ff;
+      --card:#ffffff;
+      --ink:#20233a;
+      --muted:#6f7390;
+      --primary:#5b67f1;
+      --primary-2:#8b5cf6;
+      --accent:#ffb84d;
+      --soft:#eef0ff;
+      --success:#20b486;
+      --danger:#f26b6b;
+      --shadow:0 14px 35px rgba(65,72,128,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+      background:linear-gradient(180deg,#f4f6ff 0%,#fff9f1 100%);
+      color:var(--ink);
+    }
+    button,select,input{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1180px;margin:0 auto;padding:18px 18px 110px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+    .logo{
+      width:42px;height:42px;border-radius:15px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;box-shadow:var(--shadow)
+    }
+    .profile{
+      display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.8);
+      border:1px solid #e8e9f6;border-radius:999px;padding:7px 10px;
+    }
+    .avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffe2a8}
+    .hero{
+      background:linear-gradient(135deg,#5b67f1,#835cf5);
+      color:#fff;border-radius:30px;padding:26px;display:grid;
+      grid-template-columns:1.25fr .75fr;gap:18px;box-shadow:var(--shadow);
+      overflow:hidden;position:relative;
+    }
+    .hero:after{
+      content:"";position:absolute;width:230px;height:230px;border-radius:50%;
+      right:-70px;top:-95px;background:rgba(255,255,255,.14)
+    }
+    .hero h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.03;margin:0 0 12px}
+    .hero p{max-width:610px;font-size:1.03rem;line-height:1.6;color:#eef0ff}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .btn{
+      border:0;border-radius:15px;padding:12px 16px;font-weight:800;
+      transition:.2s transform,.2s opacity,.2s box-shadow;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:#fff;color:#4d55d8;box-shadow:0 8px 20px rgba(27,29,88,.2)}
+    .btn-ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+    .mascot{
+      min-height:230px;display:grid;place-items:center;font-size:8rem;filter:drop-shadow(0 20px 25px rgba(0,0,0,.18));
+      transform:rotate(-4deg)
+    }
+    .controls{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0;
+    }
+    .control-card{
+      background:var(--card);padding:14px;border-radius:18px;box-shadow:var(--shadow);
+      border:1px solid #eeeff8
+    }
+    .control-card label{display:block;font-size:.8rem;color:var(--muted);font-weight:800;margin-bottom:7px}
+    .control-card select{
+      width:100%;border:0;background:#f5f6ff;border-radius:12px;padding:10px;color:var(--ink);font-weight:700
+    }
+    .section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 12px}
+    .section-head h2{margin:0;font-size:1.35rem}
+    .section-head p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+    .link-btn{border:0;background:transparent;color:var(--primary);font-weight:900}
+    .topics{
+      display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+    }
+    .topic{
+      border:0;text-align:left;background:var(--card);border-radius:20px;padding:16px;
+      min-height:118px;box-shadow:var(--shadow);border:2px solid transparent;
+      transition:.2s;
+    }
+    .topic:hover,.topic.active{border-color:var(--primary);transform:translateY(-3px)}
+    .topic .emoji{font-size:2rem;display:block;margin-bottom:10px}
+    .topic strong{display:block}
+    .topic span{font-size:.8rem;color:var(--muted)}
+    .episodes{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+    }
+    .episode{
+      background:var(--card);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);
+      border:1px solid #efeff7;display:flex;flex-direction:column
+    }
+    .cover{
+      min-height:160px;padding:18px;display:flex;align-items:flex-end;justify-content:space-between;
+      background:linear-gradient(135deg,#dfe3ff,#fff0ca);font-size:4.5rem
+    }
+    .badge{
+      align-self:flex-start;background:rgba(255,255,255,.88);padding:7px 10px;border-radius:999px;
+      font-size:.72rem;font-weight:900;color:#4f56cc
+    }
+    .episode-body{padding:17px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .episode h3{margin:0;font-size:1.08rem;line-height:1.3}
+    .episode p{margin:0;color:var(--muted);line-height:1.5;font-size:.9rem}
+    .meta{display:flex;gap:8px;flex-wrap:wrap}
+    .meta span{background:#f3f4fb;color:#606582;border-radius:999px;padding:6px 9px;font-size:.73rem;font-weight:800}
+    .episode-actions{display:flex;gap:8px;margin-top:auto}
+    .play{flex:1;background:var(--primary);color:#fff}
+    .save{width:44px;background:#f2f3ff;color:var(--primary)}
+    .commute{
+      margin-top:28px;background:#20233a;color:#fff;border-radius:28px;padding:22px;
+      display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;box-shadow:var(--shadow)
+    }
+    .commute h2{margin:0 0 6px}.commute p{margin:0;color:#c7c9db;line-height:1.5}
+    .time-pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+    .time-pill{
+      border:1px solid #454961;background:#2c3048;color:#fff;border-radius:999px;padding:9px 13px;font-weight:800
+    }
+    .time-pill.active{background:var(--accent);border-color:var(--accent);color:#3b2a0e}
+    .road-emoji{font-size:5rem}
+    .parent-box{
+      margin-top:28px;background:#fff;border-radius:24px;padding:20px;box-shadow:var(--shadow);
+      display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:center
+    }
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .stat{background:#f7f8ff;border-radius:16px;padding:14px}
+    .stat strong{display:block;font-size:1.25rem}.stat span{font-size:.78rem;color:var(--muted)}
+    .player{
+      position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(95%,820px);
+      background:rgba(32,35,58,.96);backdrop-filter:blur(16px);color:#fff;border-radius:22px;
+      padding:12px 14px;display:none;align-items:center;gap:13px;box-shadow:0 18px 45px rgba(25,27,50,.35);z-index:10
+    }
+    .player.show{display:flex}
+    .player .mini-cover{width:52px;height:52px;border-radius:15px;background:#ffe8b5;display:grid;place-items:center;font-size:1.8rem}
+    .player-info{min-width:0;flex:1}.player-info strong,.player-info span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .player-info span{font-size:.78rem;color:#c8cad8;margin-top:3px}
+    .round{
+      border:0;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#30334d;font-weight:900
+    }
+    .progress{height:4px;background:#50546e;border-radius:99px;margin-top:8px;overflow:hidden}
+    .progress > div{height:100%;width:18%;background:var(--accent)}
+    .modal{
+      position:fixed;inset:0;background:rgba(22,24,42,.55);display:none;place-items:center;padding:18px;z-index:20
+    }
+    .modal.show{display:grid}
+    .modal-card{background:#fff;border-radius:26px;max-width:520px;width:100%;padding:22px;box-shadow:var(--shadow)}
+    .modal-card h3{margin-top:0}.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .field label{font-size:.8rem;font-weight:800;color:var(--muted);display:block;margin-bottom:6px}
+    .field input,.field select{width:100%;padding:11px;border:1px solid #e2e4f2;border-radius:12px;background:#fafaff}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+    .btn-soft{background:#eef0ff;color:#4d55d8}
+    .btn-dark{background:#20233a;color:white}
+    .toast{
+      position:fixed;top:18px;left:50%;transform:translate(-50%,-20px);opacity:0;
+      background:#20233a;color:#fff;border-radius:999px;padding:11px 16px;font-weight:800;
+      z-index:30;transition:.25s
+    }
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){
+      .topics{grid-template-columns:repeat(3,1fr)}
+      .episodes{grid-template-columns:repeat(2,1fr)}
+      .hero{grid-template-columns:1fr}.mascot{display:none}
+    }
+    @media(max-width:640px){
+      .app{padding:12px 12px 110px}
+      .hero{padding:22px;border-radius:24px}
+      .hero h1{font-size:2.3rem}
+      .controls{grid-template-columns:1fr}
+      .topics{grid-template-columns:repeat(2,1fr)}
+      .episodes{grid-template-columns:1fr}
+      .commute,.parent-box{grid-template-columns:1fr}
+      .road-emoji{display:none}
+      .stats{grid-template-columns:repeat(3,1fr)}
+      .profile .name{display:none}
+      .player{width:calc(100% - 18px);bottom:9px}
+      .modal-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">W</div>
+        <span>WonderRide</span>
+      </div>
+      <button class="profile" id="parentBtn">
+        <span class="avatar">🧑‍🚀</span>
+        <span class="name"><strong>Jamie</strong><br><small>Explorer</small></span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="badge">🎧 ENGLISH KNOWLEDGE FOR KIDS</div>
+        <h1>Learn something amazing on every ride.</h1>
+        <p>Short English audio stories for children ages 6–12. Explore countries, cultures, oceans, science, history and everyday life—without staring at a screen. Tap an episode to hear English narration.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="playEpisode(0)">▶ Play today’s story</button>
+          <button class="btn btn-ghost" onclick="surpriseMe()">🎁 Surprise me</button>
+        </div>
+      </div>
+      <div class="mascot">🌍</div>
+    </section>
+
+    <section class="controls">
+      <div class="control-card">
+        <label>CHILD'S AGE</label>
+        <select id="ageSelect">
+          <option>6–7 years</option>
+          <option selected>8–9 years</option>
+          <option>10–12 years</option>
+        </select>
+      </div>
+      <div class="control-card">
+        <label>ENGLISH LEVEL</label>
+        <select id="levelSelect">
+          <option>A1 — Beginner</option>
+          <option selected>A2 — Elementary</option>
+          <option>B1 — Intermediate</option>
+          <option>B2 — Upper Intermediate</option>
+        </select>
+      </div>
+      <div class="control-card">
+        <label>EPISODE LENGTH</label>
+        <select id="lengthSelect">
+          <option>3 minutes</option>
+          <option selected>5 minutes</option>
+          <option>8 minutes</option>
+          <option>10 minutes</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Choose a world to explore</h2>
+        <p>Every topic is adapted to your child’s age and English level.</p>
+      </div>
+      <button class="link-btn" onclick="resetTopic()">Show all</button>
+    </div>
+
+    <section class="topics" id="topicGrid"></section>
+
+    <div class="section-head">
+      <div>
+        <h2 id="episodeTitle">Recommended for Jamie</h2>
+        <p>Tap play, lock the phone and listen on the way to class.</p>
+      </div>
+    </div>
+
+    <section class="episodes" id="episodeGrid"></section>
+
+    <section class="commute">
+      <div>
+        <h2>🚗 Road Trip Mode</h2>
+        <p>Choose the ride length and WonderRide will create a hands-free listening queue.</p>
+        <div class="time-pills">
+          <button class="time-pill" onclick="setRideTime(this,10)">10 min</button>
+          <button class="time-pill active" onclick="setRideTime(this,20)">20 min</button>
+          <button class="time-pill" onclick="setRideTime(this,30)">30 min</button>
+          <button class="time-pill" onclick="setRideTime(this,45)">45 min</button>
+        </div>
+        <button class="btn btn-primary" style="margin-top:14px" onclick="startRoadTrip()">Build my listening queue</button>
+      </div>
+      <div class="road-emoji">🚌💨</div>
+    </section>
+
+    <section class="parent-box">
+      <div>
+        <div class="badge" style="background:#eef0ff">PARENT VIEW</div>
+        <h2>Small habits, big curiosity.</h2>
+        <p style="color:var(--muted);line-height:1.6">See what your child listened to, new words discovered and topics explored this week.</p>
+        <button class="btn btn-soft" onclick="openParent()">Open parent settings</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>42 min</strong><span>listening</span></div>
+        <div class="stat"><strong>18</strong><span>new words</span></div>
+        <div class="stat"><strong>7</strong><span>topics</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="player" id="player">
+    <div class="mini-cover" id="playerEmoji">🌍</div>
+    <div class="player-info">
+      <strong id="playerTitle">Episode title</strong>
+      <span id="playerMeta">A2 · 5 min</span>
+      <div class="progress"><div id="progressBar"></div></div>
+    </div>
+    <button class="round" onclick="togglePlay()" id="playToggle">❚❚</button>
+    <button class="round" onclick="closePlayer()">✕</button>
+  </div>
+
+  <div class="modal" id="parentModal">
+    <div class="modal-card">
+      <h3>Parent settings</h3>
+      <div class="modal-row">
+        <div class="field">
+          <label>Child's name</label>
+          <input id="childName" value="Jamie" />
+        </div>
+        <div class="field">
+          <label>Daily listening goal</label>
+          <select><option>10 minutes</option><option selected>20 minutes</option><option>30 minutes</option></select>
+        </div>
+        <div class="field">
+          <label>Auto-play time</label>
+          <input type="time" value="07:30" />
+        </div>
+        <div class="field">
+          <label>Content preference</label>
+          <select><option>Balanced mix</option><option>Science & nature</option><option>Countries & cultures</option></select>
+        </div>
+      </div>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:14px">Culture episodes use respectful, age-appropriate language and avoid stereotypes. Parents can preview or hide any topic.</p>
+      <div class="modal-actions">
+        <button class="btn btn-soft" onclick="closeParent()">Cancel</button>
+        <button class="btn btn-dark" onclick="saveParent()">Save settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const topics = [
+      {name:"Countries", emoji:"🌍", desc:"Places, flags & daily life"},
+      {name:"Cultures", emoji:"🤝", desc:"Traditions, languages & people"},
+      {name:"Ocean", emoji:"🌊", desc:"Deep sea & marine life"},
+      {name:"Animals", emoji:"🦁", desc:"Wildlife around the world"},
+      {name:"Science", emoji:"🔬", desc:"How things work"},
+      {name:"Space", emoji:"🚀", desc:"Planets, stars & beyond"},
+      {name:"History", emoji:"🏛️", desc:"Stories from the past"},
+      {name:"Human Body", emoji:"🧠", desc:"Inside our amazing bodies"},
+      {name:"Everyday Life", emoji:"💡", desc:"Answers to daily questions"},
+      {name:"Earth", emoji:"🌋", desc:"Weather, rocks & nature"}
+    ];
+
+    const episodes = [
+      {title:"Why Is Iceland Called Iceland?", topic:"Countries", emoji:"🇮🇸", desc:"Discover volcanoes, glaciers and the story behind Iceland’s surprising name.", min:5},
+      {title:"Why Do Some People Wear Turbans?", topic:"Cultures", emoji:"🧑🏽‍🦱", desc:"A respectful introduction to turbans, identity, religion and tradition.", min:6},
+      {title:"Why Do Octopuses Have Three Hearts?", topic:"Ocean", emoji:"🐙", desc:"Dive underwater and learn how an octopus’s unusual body works.", min:5},
+      {title:"How Do Bees Make Honey?", topic:"Animals", emoji:"🐝", desc:"Follow a worker bee from flower to hive and see how honey is made.", min:4},
+      {title:"Why Can Airplanes Fly?", topic:"Science", emoji:"✈️", desc:"Meet lift, thrust and the forces that keep a plane in the sky.", min:7},
+      {title:"What Would It Feel Like on Mars?", topic:"Space", emoji:"🪐", desc:"Walk across the red planet and discover its weather and gravity.", min:6},
+      {title:"How Did Children Live in Ancient Egypt?", topic:"History", emoji:"🏺", desc:"Explore school, food, games and family life beside the Nile.", min:7},
+      {title:"Why Do We Need Sleep?", topic:"Human Body", emoji:"😴", desc:"Find out what your brain and body do while you are asleep.", min:5},
+      {title:"Where Does Our Trash Go?", topic:"Everyday Life", emoji:"♻️", desc:"Follow rubbish from the bin to recycling centres and landfills.", min:6}
+    ];
+
+
+    const narrationScripts = {
+      "Why Is Iceland Called Iceland?": "Hello, explorers! Today we are visiting Iceland. Iceland is a country in the North Atlantic Ocean. It is famous for volcanoes, glaciers, hot springs, and beautiful waterfalls. Long ago, Viking settlers gave the island its name. One story says a traveler saw a fjord full of ice and called the land Iceland. But Iceland is not covered only in ice. Much of the country is green during summer. Iceland also has warm water underground because of volcanic activity. People use this natural heat to warm homes and swimming pools. So, even though its name sounds very cold, Iceland is a land of both ice and fire.",
+      "Why Do Some People Wear Turbans?": "Hello, curious minds! Today we are learning about turbans. A turban is a long piece of cloth wrapped around the head. People may wear turbans for religion, culture, identity, tradition, or practical reasons. Many Sikh people wear turbans as an important part of their faith. The turban can represent equality, courage, respect, and responsibility. Turbans are also worn in different places across South Asia, the Middle East, and Africa. They can protect the head from sun, heat, dust, or cold weather. Turbans come in many colors and styles. It is important not to guess who someone is only because of what they wear. Clothing can tell a story, but every person has their own story too.",
+      "Why Do Octopuses Have Three Hearts?": "Welcome under the sea! An octopus has three hearts. Two hearts move blood to the gills, where the octopus takes in oxygen from the water. The third heart sends blood to the rest of the body. Their blood is blue because it uses a copper rich protein to carry oxygen. Octopuses are intelligent animals. They can solve puzzles, open containers, and change color to hide or communicate.",
+      "How Do Bees Make Honey?": "Buzz, buzz! A worker bee visits flowers and drinks sweet nectar. The nectar is stored in a special honey stomach. Back at the hive, bees add special enzymes and place the liquid inside honeycomb cells. Then they flap their wings to help water evaporate. When the honey is ready, the bees cover the cell with wax. A tiny spoonful of honey takes a lot of teamwork.",
+      "Why Can Airplanes Fly?": "Four main forces act on an airplane. Gravity pulls it down. Lift pushes it up. Thrust moves it forward. Drag pushes against its motion. As the plane moves, the wings guide air around them and create lift. The engines provide thrust. Flying is a careful balance of forces, motion, and smart engineering.",
+      "What Would It Feel Like on Mars?": "Imagine standing on Mars. The sky might look pink or orange because fine dust floats in the thin atmosphere. You would feel lighter because Mars has less gravity than Earth. But you could not breathe the air. Mars is very cold and has giant volcanoes, deep canyons, and signs that water once flowed across its surface.",
+      "How Did Children Live in Ancient Egypt?": "Most children in ancient Egypt lived near the Nile River. They helped with farming, cooking, fishing, weaving, or caring for animals. Some children from wealthy families went to school. Children ate bread, dates, vegetables, and fish. They also played with balls, dolls, board games, and toy animals.",
+      "Why Do We Need Sleep?": "Sleep helps your brain and body recover. While you sleep, your brain organizes memories and learning. Your body repairs tissues and releases hormones that help you grow. Good sleep can improve attention, mood, and problem solving. Sleep is not wasted time. It is an important part of learning and growing.",
+      "Where Does Our Trash Go?": "Some rubbish goes to a landfill. Some is burned in special facilities. Recyclable paper, metal, glass, and certain plastics may be sorted, cleaned, and turned into new products. Food scraps can sometimes become compost. Reducing, reusing, and recycling can help create less waste."
+    };
+
+    let selectedTopic = null;
+    let rideTime = 20;
+    let isPlaying = true;
+    let currentEpisode = null;
+    let timer = null;
+    let progress = 18;
+
+    function renderTopics(){
+      const grid = document.getElementById("topicGrid");
+      grid.innerHTML = topics.map(t => `
+        <button class="topic ${selectedTopic===t.name?'active':''}" onclick="selectTopic('${t.name}')">
+          <span class="emoji">${t.emoji}</span>
+          <strong>${t.name}</strong>
+          <span>${t.desc}</span>
+        </button>`).join("");
+    }
+
+    function renderEpisodes(){
+      const list = selectedTopic ? episodes.filter(e=>e.topic===selectedTopic) : episodes;
+      const fallback = list.length ? list : episodes;
+      document.getElementById("episodeTitle").textContent = selectedTopic ? `${selectedTopic} stories` : "Recommended for Jamie";
+      document.getElementById("episodeGrid").innerHTML = fallback.map((e,i)=>`
+        <article class="episode">
+          <div class="cover"><span>${e.emoji}</span><span class="badge">${e.topic.toUpperCase()}</span></div>
+          <div class="episode-body">
+            <h3>${e.title}</h3>
+            <p>${e.desc}</p>
+            <div class="meta"><span>${document.getElementById("levelSelect").value.split(" ")[0]}</span><span>${e.min} min</span><span>🎧 Audio story</span></div>
+            <div class="episode-actions">
+              <button class="btn play" onclick='playByTitle(${JSON.stringify(e.title)})'>▶ Listen</button>
+              <button class="btn save" onclick="saveEpisode('${e.title.replaceAll("'","\\'")}')">♡</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    function selectTopic(name){ selectedTopic=name; renderTopics(); renderEpisodes(); }
+    function resetTopic(){ selectedTopic=null; renderTopics(); renderEpisodes(); }
+    function playByTitle(title){
+      const e=episodes.find(x=>x.title===title); playSelected(e);
+    }
+    function playEpisode(i){ playSelected(episodes[i]); }
+    let utterance = null;
+
+    function getEnglishVoice(){
+      const voices = window.speechSynthesis.getVoices();
+      return voices.find(v => v.lang === "en-US" && /Google|Samantha|Microsoft|Natural/i.test(v.name))
+          || voices.find(v => v.lang && v.lang.startsWith("en"))
+          || voices[0];
+    }
+
+    function speakEpisode(e){
+      window.speechSynthesis.cancel();
+      utterance = new SpeechSynthesisUtterance(narrationScripts[e.title] || e.desc);
+      utterance.lang = "en-US";
+      const level = document.getElementById("levelSelect").value;
+      utterance.rate = level.startsWith("A1") ? 0.78 : level.startsWith("A2") ? 0.88 : 0.98;
+      utterance.pitch = 1.05;
+      const voice = getEnglishVoice();
+      if (voice) utterance.voice = voice;
+      utterance.onend = () => {
+        isPlaying = false;
+        document.getElementById("playToggle").textContent = "▶";
+        document.getElementById("progressBar").style.width = "100%";
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playSelected(e){
+      currentEpisode=e; progress=0; isPlaying=true;
+      document.getElementById("player").classList.add("show");
+      document.getElementById("playerEmoji").textContent=e.emoji;
+      document.getElementById("playerTitle").textContent=e.title;
+      document.getElementById("playerMeta").textContent=`${document.getElementById("levelSelect").value.split(" ")[0]} · ${e.min} min · ${e.topic}`;
+      document.getElementById("playToggle").textContent="❚❚";
+      document.getElementById("progressBar").style.width="0%";
+      speakEpisode(e);
+      startProgress();
+      toast("English narration is playing");
+    }
+
+    function togglePlay(){
+      if(!currentEpisode) return;
+      if(window.speechSynthesis.speaking && !window.speechSynthesis.paused){
+        window.speechSynthesis.pause();
+        isPlaying=false;
+        document.getElementById("playToggle").textContent="▶";
+        clearInterval(timer);
+      } else if(window.speechSynthesis.paused){
+        window.speechSynthesis.resume();
+        isPlaying=true;
+        document.getElementById("playToggle").textContent="❚❚";
+        startProgress();
+      } else {
+        isPlaying=true;
+        document.getElementById("playToggle").textContent="❚❚";
+        speakEpisode(currentEpisode);
+        startProgress();
+      }
+    }
+    function startProgress(){
+      clearInterval(timer);
+      timer=setInterval(()=>{
+        if(progress<100){progress+=1;document.getElementById("progressBar").style.width=progress+"%";}
+        else{clearInterval(timer);document.getElementById("playToggle").textContent="▶";}
+      },500);
+    }
+    function closePlayer(){ document.getElementById("player").classList.remove("show"); clearInterval(timer); window.speechSynthesis.cancel(); isPlaying=false; }
+    function saveEpisode(title){ toast("Saved to your listening list"); }
+    function surpriseMe(){ playSelected(episodes[Math.floor(Math.random()*episodes.length)]); }
+    function setRideTime(el,time){
+      rideTime=time;document.querySelectorAll(".time-pill").forEach(x=>x.classList.remove("active"));el.classList.add("active");
+    }
+    function startRoadTrip(){
+      const count=Math.max(2,Math.round(rideTime/5));
+      toast(`${count} stories added for a ${rideTime}-minute ride`);
+      setTimeout(()=>playSelected(episodes[Math.floor(Math.random()*episodes.length)]),500);
+    }
+    function openParent(){ document.getElementById("parentModal").classList.add("show"); }
+    function closeParent(){ document.getElementById("parentModal").classList.remove("show"); }
+    function saveParent(){
+      const name=document.getElementById("childName").value.trim()||"Jamie";
+      document.querySelector(".profile strong").textContent=name;
+      document.getElementById("episodeTitle").textContent=`Recommended for ${name}`;
+      closeParent();toast("Parent settings saved");
+    }
+    function toast(msg){
+      const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"),1800);
+    }
+
+    document.getElementById("levelSelect").addEventListener("change",renderEpisodes);
+    document.getElementById("parentBtn").addEventListener("click",openParent);
+    renderTopics();
+    renderEpisodes();
+  </script>
+</body>
+</html>
